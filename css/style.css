@@ -1309,3 +1309,212 @@ cite span {
 .fade-in-delay-2 { transition-delay: 0.2s; }
 .fade-in-delay-3 { transition-delay: 0.3s; }
 .fade-in-delay-4 { transition-delay: 0.4s; }
+
+/* =========================================
+   PHOTO SLOT SYSTEM
+   Shows a visible placeholder when a photo
+   hasn't been uploaded yet. Disappears the
+   moment the real photo file is added.
+   ========================================= */
+
+/* Base: all photo slots are positioned for the badge */
+.photo-slot { position: relative; }
+
+/* Empty state — shown when image file is missing */
+.photo-slot--empty {
+  background-color: #e8e3d8 !important;
+  background-image:
+    linear-gradient(45deg, #ddd7cb 25%, transparent 25%),
+    linear-gradient(-45deg, #ddd7cb 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #ddd7cb 75%),
+    linear-gradient(-45deg, transparent 75%, #ddd7cb 75%) !important;
+  background-size: 20px 20px !important;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0px !important;
+}
+
+/* Camera icon in the center of empty slots */
+.photo-slot--empty::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b0a898' stroke-width='1.5'%3E%3Cpath d='M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z'/%3E%3Ccircle cx='12' cy='13' r='4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: 48px 48px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Label badge — shows the filename to upload */
+.photo-slot--empty::after {
+  content: '📷  ' attr(data-label);
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(27, 58, 107, 0.85);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 600;
+  font-family: var(--font-sans);
+  white-space: nowrap;
+  padding: 5px 12px;
+  border-radius: 20px;
+  pointer-events: none;
+  z-index: 2;
+  max-width: 90%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Hero slides: full-cover when loaded */
+.hero-slide.photo-slot--loaded {
+  background-size: cover !important;
+  background-position: center !important;
+}
+
+/* Circular testimonial photos need special treatment */
+.testimonial-photo.photo-slot--empty::before {
+  background-size: 36px 36px;
+}
+.testimonial-photo.photo-slot--empty::after {
+  font-size: 0.65rem;
+  bottom: -28px;
+  white-space: nowrap;
+}
+
+/* Active nav link highlight */
+.nav-link.nav-active {
+  color: var(--gold-dark) !important;
+}
+
+/* =========================================
+   PAGE HERO (interior pages)
+   ========================================= */
+.page-hero {
+  position: relative;
+  height: 340px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+.page-hero-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 100%);
+  background-size: cover;
+  background-position: center;
+}
+.page-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, rgba(10,20,50,0.75) 0%, rgba(10,20,50,0.45) 100%);
+}
+.page-hero-content {
+  position: relative;
+  z-index: 2;
+}
+.page-hero-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.15;
+  margin-bottom: 12px;
+}
+.page-hero-subtitle {
+  color: rgba(255,255,255,0.8);
+  font-size: 1.05rem;
+  max-width: 500px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   INTERIOR PAGE CONTENT SECTIONS
+   ========================================= */
+.content-section {
+  padding: 80px 0;
+  background: var(--white);
+}
+.content-section--alt {
+  background: var(--off-white);
+}
+.content-narrow {
+  max-width: 760px;
+}
+.content-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+.content-photo {
+  border-radius: var(--radius-lg);
+  aspect-ratio: 4/3;
+  background: var(--light-gray);
+  background-size: cover;
+  background-position: center;
+  box-shadow: var(--shadow-lg);
+}
+
+/* Photo grid */
+.photo-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.photo-grid-item {
+  border-radius: var(--radius-lg);
+  aspect-ratio: 4/3;
+  background: var(--light-gray);
+  background-size: cover;
+  background-position: center;
+}
+
+/* Cards grid */
+.cards-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 8px;
+}
+.info-card {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--light-gray);
+  transition: all var(--transition);
+  background: var(--white);
+}
+.info-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-4px); }
+.info-card-photo {
+  aspect-ratio: 16/9;
+  background: var(--light-gray);
+  background-size: cover;
+  background-position: center;
+}
+.info-card-content {
+  padding: 20px 24px 24px;
+}
+.info-card-content h3 {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+.info-card-content p {
+  font-size: 0.9rem;
+  color: var(--text-light);
+  line-height: 1.6;
+}
+
+/* Responsive for interior pages */
+@media (max-width: 900px) {
+  .content-two-col { grid-template-columns: 1fr; gap: 32px; }
+  .cards-grid-3 { grid-template-columns: 1fr 1fr; }
+  .photo-grid-2 { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .cards-grid-3 { grid-template-columns: 1fr; }
+  .page-hero { height: 260px; }
+}
